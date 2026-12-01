@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>GorillaMirror</AssemblyName>
+    <RootNamespace>StumpMirror</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>skaifrx</Authors>
+    <Company>skaifrx</Company>
+    <Copyright>Copyright © 2026 skaifrx</Copyright>
+    <LangVersion>9.0</LangVersion>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BepInEx 5 -->
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExPath)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Gorilla Tag -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedPath)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity Engine Modules -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedPath)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedPath)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.InputSystem">
+      <HintPath>$(ManagedPath)\Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime">
+      <HintPath>$(ManagedPath)\Unity.RenderPipelines.Core.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime">
+      <HintPath>$(ManagedPath)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(ManagedPath)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(ManagedPath)\UnityEngine.CoreModule.dll')"
+           Text="Could not find Gorilla Tag Managed DLLs at '$(ManagedPath)'. Please update GamePath in Directory.Build.props." />
+    <Error Condition="!Exists('$(BepInExPath)\BepInEx.dll')"
+           Text="Could not find BepInEx.dll at '$(BepInExPath)'. Make sure BepInEx 5 is installed in your Gorilla Tag directory." />
+  </Target>
+
+  <Target Name="CopyToPluginsFolder" AfterTargets="Build" Condition="'$(CopyToPlugins)' == 'true' And Exists('$(GamePath)\BepInEx\plugins')">
+    <MakeDir Directories="$(PluginsPath)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginsPath)" SkipUnchangedFiles="true" />
+    <Message Text="Copied $(TargetFileName) to $(PluginsPath)" Importance="high" />
+  </Target>
+
+</Project>

@@ -1,0 +1,15 @@
+<Project>
+  <!--
+    Configure your local Gorilla Tag installation folder here.
+    Default assumes the standard Steam library location.
+    If your game is installed elsewhere (e.g., D:\SteamLibrary\steamapps\common\Gorilla Tag),
+    update GamePath below before running `dotnet build`.
+  -->
+  <PropertyGroup>
+    <GamePath>C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag</GamePath>
+    <ManagedPath>$(GamePath)\Gorilla Tag_Data\Managed</ManagedPath>
+    <BepInExPath>$(GamePath)\BepInEx\core</BepInExPath>
+    <PluginsPath>$(GamePath)\BepInEx\plugins\GorillaMirror</PluginsPath>
+    <CopyToPlugins>true</CopyToPlugins>
+  </PropertyGroup>
+</Project>
